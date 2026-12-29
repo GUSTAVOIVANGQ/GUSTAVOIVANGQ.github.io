@@ -5,6 +5,8 @@ let currentFilter = 'all';
 // Diccionario de traducciones ES / EN
 const translations = {
   es: {
+    'meta.title': 'Gustavo Iván García Quiroz | Ingeniería de datos, NLP y desarrollo',
+    'meta.description': 'Portafolio de Gustavo Iván García Quiroz: ingeniería de datos, procesamiento de lenguaje natural y desarrollo web y móvil. Autor de FlowCode para Android.',
     'nav.skip': 'Saltar al contenido',
     'nav.about': 'Sobre mí',
     'nav.projects': 'Proyectos',
@@ -57,6 +59,8 @@ const translations = {
     'toast.copied': 'Correo copiado al portapapeles',
   },
   en: {
+    'meta.title': 'Gustavo Iván García Quiroz | Data engineering, NLP and development',
+    'meta.description': 'Portfolio of Gustavo Iván García Quiroz: data engineering, natural language processing, and web and mobile development. Author of FlowCode for Android.',
     'nav.skip': 'Skip to content',
     'nav.about': 'About',
     'nav.projects': 'Projects',
@@ -125,7 +129,7 @@ const projectsData = [
     links: [
       {
         label: { es: 'Sitio de la app', en: 'App site' },
-        url: 'https://gustavoivangq.github.io/flowcode/',
+        url: { es: 'https://gustavoivangq.github.io/flowcode/', en: 'https://gustavoivangq.github.io/flowcode/en/' },
         primary: true,
       },
       {
@@ -135,7 +139,7 @@ const projectsData = [
       },
       {
         label: { es: 'Política de Privacidad', en: 'Privacy Policy' },
-        url: 'https://gustavoivangq.github.io/flowcode/privacidad/',
+        url: { es: 'https://gustavoivangq.github.io/flowcode/privacidad/', en: 'https://gustavoivangq.github.io/flowcode/en/privacy/' },
         primary: false,
       },
     ],
@@ -257,7 +261,7 @@ function renderProjects() {
             : 'border border-slate-300 dark:border-slate-700 bg-transparent hover:border-brand-500 text-slate-700 dark:text-slate-200';
           return `
             <a
-              href="${link.url}"
+              href="${link.url[currentLang] || link.url}"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${styleClass}"
@@ -302,6 +306,11 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang;
 
   const dict = translations[lang];
+  document.title = dict['meta.title'];
+  document.querySelector('meta[name="description"]').content = dict['meta.description'];
+  document.getElementById('footer-privacy').href =
+    'https://gustavoivangq.github.io/flowcode/' + (lang === 'en' ? 'en/privacy/' : 'privacidad/');
+
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) {
