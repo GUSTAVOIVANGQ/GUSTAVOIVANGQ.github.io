@@ -306,6 +306,9 @@ function applyLanguage(lang) {
   const dict = translations[lang];
   document.title = dict['meta.title'];
   document.querySelector('meta[name="description"]').content = dict['meta.description'];
+  const correoPie = document.getElementById('footer-email');
+  correoPie.title = lang === 'en' ? 'Email' : 'Correo';
+  correoPie.setAttribute('aria-label', correoPie.title);
   document.getElementById('footer-privacy').href =
     'https://gustavoivangq.github.io/flowcode/' + (lang === 'en' ? 'en/privacy/' : 'privacidad/');
 
